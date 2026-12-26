@@ -1,0 +1,37 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Competition data, checkpoints, soft-label archives, and local workspaces
+data/
+work/
+dist/
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.onnx
+*.pack
+*.npz
+*.zip
+*.tar
+*.tar.gz
+*.csv
+!results/teacher_registry_summary.csv
+
+# Logs and local caches
+logs/
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

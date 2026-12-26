@@ -1,0 +1,244 @@
+# =============================================================================
+# H01 完整训练与推理融合配置文件（对应排行榜最高分提交编号 8896251，成绩 62.85）
+# Author: Liweizhi1 | 提交时间：2026-12-07 21:22:38 | 严格 Fold 0 单折同折隔离
+# =============================================================================
+
+submission:
+  author: "Liweizhi1"
+  submit_id: "8896251"
+  submitted_zip_name: "submission_package.zip"
+  submitted_zip_sha256: "4d160ffb5a52f64cdf0739544f481d589b1881f11cd0b2abb031e90594ece7d2"
+  official_lb_score: 62.85
+  local_5fold_outer_cv_weighted: 64.0604
+  local_nat_subset_cv: 65.5083
+  deployment_folds: [0, 0, 0, 0]
+  external_data_used: false
+  test_set_leakage: false
+
+data_and_split:
+  official_sources:
+    - "cxr_first/train.csv (30,344 images, 18,513 studies, 11,055 subjects)"
+    - "cxr_first/valid.csv (1,422 images, 859 studies, 228 subjects)"
+    - "人工智能_决赛/train.csv (13,101 images, 8,000 studies, 5,771 subjects)"
+    - "人工智能_决赛/valid.csv (1,146 images, 700 studies, 215 subjects)"
+  total_dev_pool:
+    images: 46013
+    studies: 28072
+    subjects: 17269
+  split_method: "StratifiedGroupKFold by Subject_id (zero patient overlap across folds)"
+  split_script: "src/utils/splits.py"
+  n_splits: 5
+  split_seed: 2026
+  fold0_train_studies: 22440
+  fold0_train_images: 36801
+  fold0_train_oversampled_slots_ap_focus: 24303   # sx01_train_cxr.py L589-600 仅对 fold!=0 的 22,440 例训练集罕见类/AP样本在内存动态2x采样，零验证集样本
+  fold0_val_studies: 5632
+  fold0_val_images: 9212
+  fold0_val_subjects: 3437
+  zero_subject_overlap_verified: true
+
+common_training_settings:
+  framework: "PyTorch 2.8.0+cu128, timm 1.0.31, Python 3.11.13, CUDA 12.8, cuDNN 91002"
+  script: "src/train/sx01_train_cxr.py"
+  orchestrator: "orchestration/sx01_commander_championship.py"
+  seed: 42
+  optimizer: "AdamW (weight_decay=1e-2, LLRD=0.90, head_lr=4x backbone_lr, LP-FT 40-step head warmup)"
+  scheduler: "CosineAnnealingLR with warmup"
+  precision: "bf16/fp16 AMP training + EMA decay + Top-3 Greedy Model Soup on Fold 0 val"
+  augmentations_train_only:
+    - "RandomHorizontalFlip (synchronized L/R flip)"
+    - "RandomAffine / RandomResizedCrop"
+    - "Brightness/Contrast perturbation"
+    - "Mixup (p=0.25~0.30, disabled at inference)"
+    - "Multi-window 3-channel lung/mediastinum/CLAHE deterministic preprocessing"
+  inference_deterministic:
+    eval_mode: true
+    bn_ln_gn_frozen: true
+    random_aug_disabled: true
+    cross_study_interaction: false
+    offline_mode: "HF_HUB_OFFLINE=1"
+
+deployed_models:
+  - slot: "model_00"
+    run_name: "v5_effnetv2_m768_q2l24_f0"
+    deployed_file: "model_00_v5_effnetv2_m768_q2l24_f0.pt"
+    backbone: "tf_efficientnetv2_m.in21k_ft_in1k"
+    upstream_license: "Apache-2.0"
+    upstream_dataset: "ImageNet-21K -> ImageNet-1K (non-medical)"
+    fold: 0
+    img_size: 768
+    input_mode: "multi_window"
+    tta_mode_inference: "none"
+    architecture_flags:
+      use_ms_head: true
+      ms_head_v2: true
+      use_study_mil: true
+      use_q2l: true
+      q2l_max_grid: 28
+      enable_cnn_mid_hook: true
+      use_cond_head: false
+      meta_dim: 22
+    hyperparameters:
+      epochs: 5
+      batch_size_micro_x_accum: "16x2 (effective=32; 首次 bs=8x4 OOM 后以 grad_ckpt=true, bs=16x2 完整训练全部 5 轮)"
+      lr: 0.00019
+      loss_type: "bce"
+      ap_focus: true
+      ap_weight: 0.08
+      drop_path: 0.22
+      mixup_prob: 0.30
+      grad_ckpt: true
+    knowledge_distillation:
+      kd_used: true
+      teacher_npz: "05_蒸馏材料/soft_labels_manifest/H06_soft_labels_npz/v5b_zerojensen_768_f0_train.npz"
+      kd_lineage_json: "configs/kd_lineage/kd_lineage_v5b_zerojensen_768_fold0.json"
+      kd_scope: "Fold 0 train only (22,440 studies / 36,801 images; 0 overlap with Fold 0 val)"
+      kd_alpha: 0.55
+      kd_temp: 1.8
+    checkpoint_result:
+      best_epoch: 5
+      greedy_soup_epochs: [5, 4, 3]
+      val_main_score_fp16: 0.631787
+      val_main_score_int8_1x: 0.631735
+      student_ckpt_sha256: "f0e965e0100c7dd67b0226ff56715678f6c41e304c599222dbe3d67ab7171eb5"
+      deployed_ckpt_sha256: "09e7d9eb84537d16dbf7fb88ed2656b7d2ef54e307229d5901d4d2f5a16084a1"
+
+  - slot: "model_01"
+    run_name: "v6_g4_convnextv2_b512_q2l16_f0"
+    deployed_file: "model_01_v6_g4_convnextv2_b512_q2l16_f0.pt"
+    backbone: "convnextv2_base.fcmae_ft_in22k_in1k_384"
+    upstream_license: "CC-BY-NC-4.0 (仅用于赛事评审、不参与商业分发)"
+    upstream_dataset: "ImageNet-22K FCMAE -> ImageNet-1K (non-medical)"
+    fold: 0
+    img_size: 512
+    input_mode: "multi_window"
+    tta_mode_inference: "none"
+    architecture_flags:
+      use_ms_head: true
+      ms_head_v2: true
+      use_study_mil: true
+      use_q2l: true
+      q2l_max_grid: 16
+      enable_cnn_mid_hook: false
+      use_cond_head: false
+      meta_dim: 22
+    hyperparameters:
+      epochs: 5
+      batch_size_micro_x_accum: "16x2 (effective=32)"
+      lr: 0.000125
+      loss_type: "bce"
+      ap_focus: true
+      ap_weight: 0.08
+      drop_path: 0.22
+      mixup_prob: 0.26
+      grad_ckpt: true
+    knowledge_distillation:
+      kd_used: true
+      teacher_npz: "05_蒸馏材料/soft_labels_manifest/H06_soft_labels_npz/v6b_gen4_surgical_sick_f0_train.npz"
+      kd_lineage_json: "configs/kd_lineage/kd_lineage_v6b_gen4_surgical_sick_fold0.json"
+      kd_scope: "Fold 0 train only (22,440 studies / 36,801 images; 0 overlap with Fold 0 val)"
+      kd_alpha: 0.52
+      kd_temp: 1.7
+    checkpoint_result:
+      best_epoch: 5
+      greedy_soup_epochs: null
+      val_main_score_fp16: 0.632146
+      val_main_score_int8_1x: 0.632154
+      student_ckpt_sha256: "33a12aa38fe1dee62439f59e1c3492c396447450f4569db3a0169a4b0689e351"
+      deployed_ckpt_sha256: "d609ace47bc3a57f98b46b803fd14b15777c8b9002565d4dfd92f56186a89454"
+
+  - slot: "model_02"
+    run_name: "ms_kd_caformer_s36_mw_384_f0"
+    deployed_file: "model_02_ms_kd_caformer_s36_mw_384_f0.pt"
+    backbone: "caformer_s36.sail_in22k_ft_in1k_384"
+    upstream_license: "Apache-2.0"
+    upstream_dataset: "ImageNet-22K -> ImageNet-1K (non-medical)"
+    fold: 0
+    img_size: 384
+    input_mode: "multi_window"
+    tta_mode_inference: "only_flip"
+    architecture_flags:
+      use_ms_head: true
+      ms_head_v2: true
+      use_study_mil: true
+      use_q2l: false
+      meta_dim: 22
+    hyperparameters:
+      epochs: 6
+      batch_size_micro_x_accum: "20x2 (effective=40)"
+      lr: 0.000155
+      loss_type: "bce"
+      grad_ckpt: true
+    knowledge_distillation:
+      kd_used: true
+      teacher_npz: "05_蒸馏材料/soft_labels_manifest/H06_soft_labels_npz/11teachers_3view_pu_v3_f0_train.npz"
+      kd_lineage_json: "configs/kd_lineage/kd_lineage_11teachers_3view_pu_v3_fold0.json"
+      kd_scope: "Fold 0 train only (22,440 studies / 36,801 images; 0 overlap with Fold 0 val)"
+      kd_alpha: 0.74
+      kd_temp: 1.5
+    checkpoint_result:
+      best_epoch: 6
+      greedy_soup_epochs: null
+      val_main_score_fp16: 0.626144
+      val_main_score_int8_1x: 0.626117
+      student_ckpt_sha256: "b3f20498cccc97faa316eaa649f9ab8fbb7c47116c6f8f30d48bdd665441e51d"
+      deployed_ckpt_sha256: "ef40ef5e06ea08fd8e11245b34d20671dcd379b6d7f7db8ce12eb67a65c3acd9"
+
+  - slot: "model_03"
+    run_name: "v6_effnetv2_xl768_q2l24_f0"
+    deployed_file: "model_03_v6_effnetv2_xl768_q2l24_f0.pt"
+    backbone: "tf_efficientnetv2_xl.in21k_ft_in1k"
+    upstream_license: "Apache-2.0"
+    upstream_dataset: "ImageNet-21K -> ImageNet-1K (non-medical)"
+    fold: 0
+    img_size: 768
+    input_mode: "multi_window"
+    tta_mode_inference: "only_hflip_zoom90"
+    architecture_flags:
+      use_ms_head: true
+      ms_head_v2: true
+      use_study_mil: true
+      use_q2l: true
+      q2l_max_grid: 28
+      enable_cnn_mid_hook: true
+      use_cond_head: false
+      meta_dim: 22
+    hyperparameters:
+      epochs: 5
+      batch_size_micro_x_accum: "12x3 (effective=36)"
+      lr: 0.000145
+      loss_type: "bce"
+      ap_focus: true
+      ap_weight: 0.08
+      drop_path: 0.26
+      mixup_prob: 0.30
+      grad_ckpt: true
+    knowledge_distillation:
+      kd_used: true
+      teacher_npz: "05_蒸馏材料/soft_labels_manifest/H06_soft_labels_npz/v5b_zerojensen_768_f0_train.npz"
+      kd_lineage_json: "configs/kd_lineage/kd_lineage_v5b_zerojensen_768_fold0.json"
+      kd_scope: "Fold 0 train only (22,440 studies / 36,801 images; 0 overlap with Fold 0 val)"
+      kd_alpha: 0.55
+      kd_temp: 1.8
+    checkpoint_result:
+      best_epoch: 4
+      greedy_soup_epochs: [4, 5, 3]
+      val_main_score_fp16: 0.633209
+      val_main_score_int8_1x: 0.633152
+      student_ckpt_sha256: "4a70f1a9964c8f3f5d2ab94b002568b3fecfb3ad392b548c2e1572c34b6d1d03"
+      deployed_ckpt_sha256: "bffd81fe2d76f8098cff30498d70df8b5fed08c043a17deef6b4336b3227a3c5"
+
+ensemble_and_cascade_inference:
+  script: "packaging/build_3stage_championship_zip.py"
+  fit_data: "Fold 0 validation OOF only (5,632 studies; strictly disjoint from Fold 0 train; 0 test samples)"
+  architecture: "3-Stage Shared-Platt Cascade (GM-v9 B3 + phys16 + AP/PA view-conditional weights)"
+  stage1_models: [0, 2]   # m768 + caf384 (100% studies)
+  stage2_trigger: "sum(p1_cal[0:9]) > 2.30, ramp=0.40 -> add [1] cnxb512 (dev=48.9%, test=67.6%)"
+  stage3_trigger: "max(raw_s2_mean[0:9] / REL[0:9]) > 3.10, ramp=0.45 -> add [3] xl768 (dev=8.0%, test=9.5%)"
+  shared_platt:
+    a: [0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85]
+    b: [-1.78774, -2.26511, -1.819228, -1.338162, -1.531308, -1.140934, -1.190938, -1.099776, -1.133985, -0.826892]
+    target_gate: 0.35
+    per_fold_rank_gap: 0.0
+  acceleration: "Conv+BN fusion + pure FP16 channels_last + static CUDAGraph (batch<=4, eager fallback for B>4)"
+  storage_compression: "Zero-calibration deterministic per-output-channel symmetric INT8 weight packing (pack_int8_ultra), dequantized to FP16 at load_model()"

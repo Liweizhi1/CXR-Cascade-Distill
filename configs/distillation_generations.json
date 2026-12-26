@@ -1,0 +1,79 @@
+{
+  "submission_id": "8896251",
+  "team_name": "Liweizhi1",
+  "fold_isolation": "Strictly Fold 0 only (22,440 train studies / 36,801 images; 5,632 val studies / 3,437 val subjects; 0 overlap)",
+  "generations": [
+    {
+      "stage": "Gen-0 Base Fold-0 Teachers (Direct Supervised on Official Fold-0 Train)",
+      "models": [
+        "convnextv2_b384_f0",
+        "convnextv2_b512_ft_f0",
+        "caformer_b384_mw_f0",
+        "swinv2_b384_f0",
+        "eva02_b448_f0"
+      ],
+      "kd_output": "kd_lineage_5teachers_fold0.json -> kd_caformer_s36_mw_f0, kd_convnext_small_384_f0 -> 6models_init_f0_train.npz"
+    },
+    {
+      "stage": "Gen-1 Super-Giant & Study-MIL Fold-0 Teachers",
+      "models": [
+        "smil_kd6_convnextv2_t448_f0",
+        "smil_kd6_convnext_small_448_f0",
+        "eva02_large_448_ms_f0",
+        "convnext_large_mlp_448_ms_f0",
+        "swinv2_large_384_ms_f0"
+      ],
+      "kd_output": "11teachers_3view_pu_v3_f0_train.npz (11 Fold-0 teachers, 22,440 train studies)",
+      "deployed_student_produced": [
+        "ms_kd_caformer_s36_mw_384_f0 (M2, deployed)"
+      ]
+    },
+    {
+      "stage": "Gen-2/3 High-Res Q2L Fold-0 Teachers & Zero-Jensen KD",
+      "models": [
+        "v3_q2l_siglip2_b512_mw_f0",
+        "v3_q2l_caformer_s36_mw_448_f0",
+        "v4_effnetv2_l640_mw_q2l_f0",
+        "v4d_convnextv2_t768_mw_q2l_f0",
+        "v4d_convnextv2_b640_mw_q2l_f0",
+        "v5_effnetv2_l768_q2l24_f0"
+      ],
+      "kd_output": "v5_hires_perclass_f0_train.npz -> v5b_zerojensen_768_f0_train.npz (22,440 train studies)",
+      "deployed_students_produced": [
+        "v5_effnetv2_m768_q2l24_f0 (M0, deployed)",
+        "v6_effnetv2_xl768_q2l24_f0 (M3, deployed)"
+      ]
+    },
+    {
+      "stage": "Gen-4 Elite-9 + 2 Sick-Only Specialist Surgical KD",
+      "models": [
+        "v6_effnetv2_xl768_q2l24_f0",
+        "v6_convnextv2_l512_q2l16_f0",
+        "v5_effnetv2_l768_q2l24_f0",
+        "v5_caformer_s36_448_q2l16_f0",
+        "v4d_convnextv2_b640_mw_q2l_f0",
+        "v4_effnetv2_l640_mw_q2l_f0",
+        "v4d_convnextv2_t768_mw_q2l_f0",
+        "v3_q2l_caformer_s36_mw_448_f0",
+        "v3_q2l_siglip2_b512_mw_f0",
+        "v6_effnetv2_m768_sickonly_f0",
+        "v6_caformer_s36_448_sickonly_f0"
+      ],
+      "kd_output": "v6b_gen4_surgical_sick_f0_train.npz (22,440 train studies)",
+      "deployed_student_produced": [
+        "v6_g4_convnextv2_b512_q2l16_f0 (M1, deployed)"
+      ]
+    },
+    {
+      "stage": "Final 3-Stage Shared-Platt Cascade & Deterministic INT8 Storage Packaging",
+      "models": [
+        "M0: v5_effnetv2_m768_q2l24_f0",
+        "M1: v6_g4_convnextv2_b512_q2l16_f0",
+        "M2: ms_kd_caformer_s36_mw_384_f0",
+        "M3: v6_effnetv2_xl768_q2l24_f0"
+      ],
+      "script": "build_3stage_championship_zip.py + finalize_3stage_upgrade.py",
+      "output_submission_zip_sha256": "4d160ffb5a52f64cdf0739544f481d589b1881f11cd0b2abb031e90594ece7d2"
+    }
+  ]
+}

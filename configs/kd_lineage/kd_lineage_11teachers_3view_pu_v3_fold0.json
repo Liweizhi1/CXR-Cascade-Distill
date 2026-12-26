@@ -1,0 +1,85 @@
+{
+  "fold": 0,
+  "n_train_images": 36801,
+  "teacher_weights": [
+    0.08501,
+    0.07341,
+    0.0653,
+    0.07375,
+    0.09163,
+    0.10311,
+    0.1419,
+    0.1387,
+    0.07301,
+    0.04731,
+    0.10687
+  ],
+  "teachers": [
+    {
+      "backbone": "convnextv2_base.fcmae_ft_in22k_in1k_384",
+      "fold": 0,
+      "sha256": "1359648a16a40467ce0ccea8ea5789ec9e16f572754d367c1c15f5485eac9d56",
+      "val_main_score": 0.6154050074407971
+    },
+    {
+      "backbone": "caformer_b36.sail_in22k_ft_in1k_384",
+      "fold": 0,
+      "sha256": "a4b6f0a548c60bd3c143390e0c9e02f06f3f40b7f413f7e8d003b905ab88ac41",
+      "val_main_score": 0.6127390200336782
+    },
+    {
+      "backbone": "swinv2_base_window12to24_192to384.ms_in22k_ft_in1k",
+      "fold": 0,
+      "sha256": "705d79a68d372255738da706863e470a9c1108c3ef27fe809b40eacb4a6bff89",
+      "val_main_score": 0.6106090206838074
+    },
+    {
+      "backbone": "convnextv2_base.fcmae_ft_in22k_in1k_384",
+      "fold": 0,
+      "sha256": "51cb764a01df987bef8fb0074064cdadc5580079186adf6da7d54b8a48c3f5f4",
+      "val_main_score": 0.6128222922495326
+    },
+    {
+      "backbone": "caformer_s36.sail_in22k_ft_in1k_384",
+      "fold": 0,
+      "sha256": "1354fa0d8e3451282726ff113839643ea5ca353e6a27b1b1312ebb67d07198e0",
+      "val_main_score": 0.6167682180379781
+    },
+    {
+      "backbone": "convnext_small.fb_in22k_ft_in1k_384",
+      "fold": 0,
+      "sha256": "383700bf0c24cab5123015cf591364a78610c0224c5f1e23376e435af9455312",
+      "val_main_score": 0.6189150917563205
+    },
+    {
+      "backbone": "convnextv2_tiny.fcmae_ft_in22k_in1k_384",
+      "fold": 0,
+      "sha256": "407ab6992bc41ea75fdf68b8889559f1e918154008096568fe9a46bbf848926c",
+      "val_main_score": 0.6247212674863826
+    },
+    {
+      "backbone": "convnext_small.fb_in22k_ft_in1k_384",
+      "fold": 0,
+      "sha256": "d788cd7239a3d22b0561f38b68f238e06cf5b18c368c03c22825742b4cd4d944",
+      "val_main_score": 0.6243068982542291
+    },
+    {
+      "backbone": "eva02_large_patch14_448.mim_m38m_ft_in22k_in1k",
+      "fold": 0,
+      "sha256": "7eea0fda9814144949f6701ecc497487bfe90c8f41c24fbb8c1a2fb1f8c2db8b",
+      "val_main_score": 0.6126378739458495
+    },
+    {
+      "backbone": "convnext_large_mlp.clip_laion2b_soup_ft_in12k_in1k_384",
+      "fold": 0,
+      "sha256": "458075a34ca85d314ffa3fcc0705252fd3aa6c44fe3e33a6f51ab2aedb3b6005",
+      "val_main_score": 0.6047518666649092
+    },
+    {
+      "backbone": "swinv2_large_window12to24_192to384.ms_in22k_ft_in1k",
+      "fold": 0,
+      "sha256": "9b68b60c4e8cba768204e981b1bad291707fe08b5c539f1ef89dfe4797e16de4",
+      "val_main_score": 0.6195665459219952
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "m0_v5_effnetv2_m768_q2l24_f0": {
+    "backbone": "tf_efficientnetv2_m.in21k_ft_in1k",
+    "fold": 0,
+    "epochs_history": [
+      {
+        "epoch": 1,
+        "clean_ft": false,
+        "seconds": 1251.24,
+        "ema_main": 0.6044607330457564,
+        "raw_main": 0.6044607330457564,
+        "best_ep_main": 0.6044607330457564,
+        "c1_4_ap": [
+          0.1123,
+          0.3869,
+          0.1794,
+          0.2016
+        ]
+      },
+      {
+        "epoch": 2,
+        "clean_ft": false,
+        "seconds": 1024.24,
+        "ema_main": 0.6240833738672186,
+        "raw_main": 0.6240833738672186,
+        "best_ep_main": 0.6240833738672186,
+        "c1_4_ap": [
+          0.1324,
+          0.5028,
+          0.2021,
+          0.2116
+        ]
+      },
+      {
+        "epoch": 3,
+        "clean_ft": false,
+        "seconds": 1038.85,
+        "ema_main": 0.62975972483881,
+        "raw_main": 0.62975972483881,
+        "best_ep_main": 0.62975972483881,
+        "c1_4_ap": [
+          0.1352,
+          0.543,
+          0.1981,
+          0.2216
+        ]
+      },
+      {
+        "epoch": 4,
+        "clean_ft": false,
+        "seconds": 1088.47,
+        "ema_main": 0.6310081235339191,
+        "raw_main": 0.6309943037085582,
+        "best_ep_main": 0.6310081235339191,
+        "c1_4_ap": [
+          0.1257,
+          0.553,
+          0.202,
+          0.2245
+        ]
+      },
+      {
+        "epoch": 5,
+        "clean_ft": false,
+        "seconds": 1113.36,
+        "ema_main": 0.6312703415158385,
+        "raw_main": 0.6310604182913465,
+        "best_ep_main": 0.6312703415158385,
+        "c1_4_ap": [
+          0.1255,
+          0.5571,
+          0.2018,
+          0.2263
+        ]
+      }
+    ],
+    "stdout_log_note": "Recorded from Fold-0 validation logs during official training runs."
+  },
+  "m1_v6_g4_convnextv2_b512_q2l16_f0": {
+    "backbone": "convnextv2_base.fcmae_ft_in22k_in1k_384",
+    "fold": 0,
+    "epochs_history": [
+      {
+        "epoch": 1,
+        "clean_ft": false,
+        "seconds": 1574.77,
+        "ema_main": 0.5974280049212366,
+        "raw_main": 0.5974280049212366,
+        "best_ep_main": 0.5974280049212366,
+        "c1_4_ap": [
+          0.0987,
+          0.3066,
+          0.1722,
+          0.1937
+        ]
+      },
+      {
+        "epoch": 2,
+        "clean_ft": false,
+        "seconds": 1317.98,
+        "ema_main": 0.6168819448839413,
+        "raw_main": 0.6168819448839413,
+        "best_ep_main": 0.6168819448839413,
+        "c1_4_ap": [
+          0.1228,
+          0.3903,
+          0.1946,
+          0.2135
+        ]
+      },
+      {
+        "epoch": 3,
+        "clean_ft": false,
+        "seconds": 1302.8,
+        "ema_main": 0.6255715712490514,
+        "raw_main": 0.6255715712490514,
+        "best_ep_main": 0.6255715712490514,
+        "c1_4_ap": [
+          0.1339,
+          0.4432,
+          0.2113,
+          0.2313
+        ]
+      },
+      {
+        "epoch": 4,
+        "clean_ft": false,
+        "seconds": 1395.24,
+        "ema_main": 0.6310969655993413,
+        "raw_main": 0.6307741770447275,
+        "best_ep_main": 0.6310969655993413,
+        "c1_4_ap": [
+          0.1365,
+          0.4843,
+          0.2118,
+          0.2389
+        ]
+      },
+      {
+        "epoch": 5,
+        "clean_ft": false,
+        "seconds": 1381.53,
+        "ema_main": 0.63202864509428,
+        "raw_main": 0.6321460510156933,
+        "best_ep_main": 0.6321460510156933,
+        "c1_4_ap": [
+          0.137,
+          0.4958,
+          0.2138,
+          0.2403
+        ]
+      }
+    ],
+    "stdout_log_note": "Recorded from Fold-0 validation logs during official training runs."
+  },
+  "m2_ms_kd_caformer_s36_mw_384_f0": {
+    "backbone": "caformer_s36.sail_in22k_ft_in1k_384",
+    "fold": 0,
+    "epochs_history": [
+      {
+        "epoch": 1,
+        "clean_ft": false,
+        "seconds": 765.7,
+        "ema_main": 0.6107125221350616,
+        "c1_4_ap": [
+          0.1347,
+          0.3829,
+          0.1838,
+          0.2092
+        ]
+      },
+      {
+        "epoch": 2,
+        "clean_ft": false,
+        "seconds": 627.25,
+        "ema_main": 0.618585239741108,
+        "c1_4_ap": [
+          0.1352,
+          0.4067,
+          0.1928,
+          0.2299
+        ]
+      },
+      {
+        "epoch": 3,
+        "clean_ft": false,
+        "seconds": 626.3,
+        "ema_main": 0.622357589649542,
+        "c1_4_ap": [
+          0.135,
+          0.4291,
+          0.1979,
+          0.2341
+        ]
+      },
+      {
+        "epoch": 4,
+        "clean_ft": false,
+        "seconds": 628.04,
+        "ema_main": 0.6250399740273874,
+        "c1_4_ap": [
+          0.1358,
+          0.4482,
+          0.2003,
+          0.2365
+        ]
+      },
+      {
+        "epoch": 5,
+        "clean_ft": false,
+        "seconds": 627.6,
+        "ema_main": 0.6255871867283097,
+        "c1_4_ap": [
+          0.1322,
+          0.4554,
+          0.2001,
+          0.2352
+        ]
+      },
+      {
+        "epoch": 6,
+        "clean_ft": false,
+        "seconds": 627.27,
+        "ema_main": 0.6261442090233783,
+        "c1_4_ap": [
+          0.1329,
+          0.4603,
+          0.201,
+          0.2348
+        ]
+      }
+    ],
+    "stdout_log_note": "Recorded from Fold-0 validation logs during official training runs."
+  },
+  "m3_v6_effnetv2_xl768_q2l24_f0": {
+    "backbone": "tf_efficientnetv2_xl.in21k_ft_in1k",
+    "fold": 0,
+    "epochs_history": [
+      {
+        "epoch": 1,
+        "clean_ft": false,
+        "seconds": 2560.46,
+        "ema_main": 0.6056467434979833,
+        "raw_main": 0.6056467434979833,
+        "best_ep_main": 0.6056467434979833,
+        "c1_4_ap": [
+          0.086,
+          0.4045,
+          0.1923,
+          0.1928
+        ]
+      },
+      {
+        "epoch": 2,
+        "clean_ft": false,
+        "seconds": 2397.51,
+        "ema_main": 0.6227195122450032,
+        "raw_main": 0.6227195122450032,
+        "best_ep_main": 0.6227195122450032,
+        "c1_4_ap": [
+          0.131,
+          0.4575,
+          0.2074,
+          0.2162
+        ]
+      },
+      {
+        "epoch": 3,
+        "clean_ft": false,
+        "seconds": 2385.43,
+        "ema_main": 0.629329053482172,
+        "raw_main": 0.629329053482172,
+        "best_ep_main": 0.629329053482172,
+        "c1_4_ap": [
+          0.1262,
+          0.506,
+          0.2083,
+          0.2208
+        ]
+      },
+      {
+        "epoch": 4,
+        "clean_ft": false,
+        "seconds": 2505.98,
+        "ema_main": 0.6322557565181828,
+        "raw_main": 0.6324580560046595,
+        "best_ep_main": 0.6324580560046595,
+        "c1_4_ap": [
+          0.1307,
+          0.5507,
+          0.2177,
+          0.217
+        ]
+      },
+      {
+        "epoch": 5,
+        "clean_ft": false,
+        "seconds": 2503.71,
+        "ema_main": 0.6322860262699477,
+        "raw_main": 0.632369074774479,
+        "best_ep_main": 0.632369074774479,
+        "c1_4_ap": [
+          0.1259,
+          0.5474,
+          0.2236,
+          0.2167
+        ]
+      }
+    ],
+    "stdout_log_note": "Recorded from Fold-0 validation logs during official training runs."
+  }
+}

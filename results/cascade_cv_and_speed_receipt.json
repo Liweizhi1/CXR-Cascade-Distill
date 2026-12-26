@@ -1,0 +1,100 @@
+{
+  "cost_r1_rtx4060_windows": {
+    "avg_cost": 144.772,
+    "avg_cost_infer": 55.105,
+    "n_samples": 100,
+    "n_fail": 0,
+    "warmup": 5,
+    "seed": 2026,
+    "metric": "ms, 单 study 端到端(多图合并一次前向+study 聚合), batch=1(study)"
+  },
+  "cost_r2_rtx4060_windows": {
+    "avg_cost": 112.575,
+    "avg_cost_infer": 51.278,
+    "n_samples": 100,
+    "n_fail": 0,
+    "warmup": 5,
+    "seed": 2026,
+    "metric": "ms, 单 study 端到端(多图合并一次前向+study 聚合), batch=1(study)"
+  },
+  "rows": 14140,
+  "max_replay_diff": 0.0,
+  "models": [
+    "m768",
+    "cnxb512",
+    "caf384",
+    "xl768"
+  ],
+  "cv_exact_receipt": {
+    "models": [
+      "m768",
+      "cnxb512",
+      "caf384",
+      "xl768"
+    ],
+    "is_3stage_cascade": true,
+    "s1_idx": [
+      0,
+      2
+    ],
+    "s2_idx": [
+      1
+    ],
+    "s3_idx": [
+      3
+    ],
+    "s2_gate": "sum",
+    "s2_thr": 2.3,
+    "s2_ramp": 0.4,
+    "s3_gate": "raw_rel",
+    "s3_thr": 3.1,
+    "s3_ramp": 0.45,
+    "inner_cv_s1": true,
+    "shared_platt": true,
+    "dev_s2_trigger_rate": 0.48863636363636365,
+    "dev_s3_trigger_rate": 0.07990056818181818,
+    "per_fold_platt_rank_gap": 0.0,
+    "exact_cv_pre_platt_and_per_fold_platt_identical": {
+      "weighted": 64.06037487760634,
+      "unweighted": 63.84901956853862,
+      "prov_unweighted": 63.297520395549014,
+      "nat_unweighted": 65.50825324423344,
+      "c2_ap": 58.192600000000006,
+      "c3_ap": 22.5228,
+      "delta_vs_v89d_63_8794": 0.18097487760633868,
+      "fold_weighted": [
+        64.88419668749005,
+        62.95029086466693,
+        63.71635874710684,
+        64.08601633090034,
+        66.30841745934558
+      ],
+      "fold_mean_weighted": 64.38905601790195
+    },
+    "concatenated_per_fold_platt": {
+      "weighted": 63.92205440720565,
+      "unweighted": 63.72467545220446,
+      "prov_unweighted": 63.195972227943706,
+      "nat_unweighted": 65.31280325884286,
+      "c2_ap": 58.2846,
+      "c3_ap": 22.675,
+      "delta_vs_v89d_63_8794": 0.042654407205652944,
+      "fold_weighted": [
+        64.88419668749005,
+        62.95029086466693,
+        63.71635874710684,
+        64.08601633090034,
+        66.30841745934558
+      ],
+      "fold_mean_weighted": 64.38905601790195
+    }
+  },
+  "cost_r3_rtx4060_windows": {
+    "avg_cost": 114.052,
+    "avg_cost_infer": 52.919,
+    "n_samples": 100,
+    "n_fail": 0,
+    "warmup": 5,
+    "seed": 2026
+  }
+}

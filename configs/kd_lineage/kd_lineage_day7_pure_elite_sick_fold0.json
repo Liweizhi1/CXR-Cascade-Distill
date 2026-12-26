@@ -1,0 +1,56 @@
+{
+  "fold": 0,
+  "n_train_images": 36801,
+  "teacher_weights": [
+    0.22698,
+    0.21529,
+    0.18266,
+    0.18354,
+    0.19152
+  ],
+  "teachers": [
+    {
+      "backbone": "convnextv2_large.fcmae_ft_in22k_in1k_384",
+      "fold": 0,
+      "sha256": "655c0af92a032baaa67da5c1bb7ab359642a3af73ce638dd93a00991523c6080",
+      "val_main_score": 0.6340224051676626,
+      "kd_used": true
+    },
+    {
+      "backbone": "tf_efficientnetv2_xl.in21k_ft_in1k",
+      "fold": 0,
+      "sha256": "4a70f1a9964c8f3f5d2ab94b002568b3fecfb3ad392b548c2e1572c34b6d1d03",
+      "val_main_score": 0.6332093536035214,
+      "kd_used": true
+    },
+    {
+      "backbone": "tf_efficientnetv2_m.in21k_ft_in1k",
+      "fold": 0,
+      "sha256": "5b4c1359c60b1e891a6e18694b3c9b7e1953b966ea75d30aa64c038068880f9c",
+      "val_main_score": 0.6306808819082017,
+      "kd_used": true
+    },
+    {
+      "backbone": "caformer_s36.sail_in22k_ft_in1k_384",
+      "fold": 0,
+      "sha256": "ba6eda6c9f3ae25cdd1bc917bbbe1fdfd9335fd2928cec2af40950d3ce97550e",
+      "val_main_score": 0.6307548225732424,
+      "kd_used": true
+    },
+    {
+      "backbone": "tf_efficientnetv2_l.in21k_ft_in1k",
+      "fold": 0,
+      "sha256": "05488b317b1bdaf4babeff921752f83842df4ba4ba2d5e34439375291cadbe90",
+      "val_main_score": 0.6314093994531154,
+      "kd_used": true
+    },
+    {
+      "backbone": "tf_efficientnetv2_m.in21k_ft_in1k",
+      "fold": 0,
+      "sha256": "23c6d0ed5c3dee16dc1e8643d79ef83edf3cdc4f9ab7d15eeb98b833f3c57f0c",
+      "val_main_score": 0.6254728912774989,
+      "kd_used": true,
+      "role": "sick_only_differential_specialist"
+    }
+  ]
+}

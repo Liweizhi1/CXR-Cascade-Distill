@@ -1,0 +1,102 @@
+{
+  "n_splits": 5,
+  "seed": 2026,
+  "nat_csvs_used": [
+    "./work/cxr_national_extracted/人工智能_决赛/train.csv",
+    "./work/cxr_national_extracted/人工智能_决赛/valid.csv"
+  ],
+  "total_images": 46013,
+  "missing_images": 0,
+  "total_studies": 28072,
+  "total_subjects": 17269,
+  "out_csv": "./work/cxr_national/work/dev_folds_full.csv",
+  "out_csv_sha256": "b23e9df78ef2aefb9fc4a071fa06c57978b837b303c35bf222abc048b804472f",
+  "zero_subject_overlap_verified": true,
+  "folds": {
+    "0": {
+      "n_subjects": 3437,
+      "n_studies": 5632,
+      "n_nat_add_studies": 1705,
+      "class_pos_studies": [
+        195,
+        280,
+        278,
+        443,
+        738,
+        1175,
+        1196,
+        1404,
+        1499,
+        2001
+      ]
+    },
+    "1": {
+      "n_subjects": 3439,
+      "n_studies": 5604,
+      "n_nat_add_studies": 1703,
+      "class_pos_studies": [
+        190,
+        294,
+        287,
+        424,
+        715,
+        1204,
+        1254,
+        1335,
+        1455,
+        1998
+      ]
+    },
+    "2": {
+      "n_subjects": 3477,
+      "n_studies": 5630,
+      "n_nat_add_studies": 1751,
+      "class_pos_studies": [
+        183,
+        277,
+        280,
+        435,
+        738,
+        1203,
+        1206,
+        1320,
+        1474,
+        2040
+      ]
+    },
+    "3": {
+      "n_subjects": 3489,
+      "n_studies": 5578,
+      "n_nat_add_studies": 1756,
+      "class_pos_studies": [
+        190,
+        290,
+        271,
+        430,
+        721,
+        1138,
+        1189,
+        1321,
+        1430,
+        2028
+      ]
+    },
+    "4": {
+      "n_subjects": 3427,
+      "n_studies": 5628,
+      "n_nat_add_studies": 1785,
+      "class_pos_studies": [
+        191,
+        262,
+        297,
+        452,
+        746,
+        1202,
+        1213,
+        1370,
+        1378,
+        2035
+      ]
+    }
+  }
+}

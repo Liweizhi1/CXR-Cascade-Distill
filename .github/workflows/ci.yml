@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install timm numpy pandas scipy scikit-learn opencv-python-headless pillow safetensors pyyaml openpyxl
+
+      - name: Syntax check (compileall)
+        run: python -m compileall -q src orchestration packaging tools tests
+
+      - name: Run synthetic unit & cascade parity tests
+        run: python -m unittest discover -s tests -v
